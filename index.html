@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b1b">
+<meta name="description" content="IRIS: tu sistema RPG de progreso personal.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>IRIS — Player System</title>
+<style>
+:root{color-scheme:dark;--bg:#080a18;--panel:#11152b;--panel2:#171d39;--line:#28305b;--purple:#a78bfa;--blue:#60a5fa;--cyan:#67e8f9;--muted:#a7b0d1;--text:#f4f5ff;--good:#6ee7b7;--gold:#fcd34d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#29205b 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:18px 15px 90px}
+header{display:flex;align-items:center;justify-content:space-between;margin:5px 0 18px}
+.logo{font-weight:900;letter-spacing:.2em;font-size:22px;background:linear-gradient(90deg,var(--purple),var(--cyan));background-clip:text;color:transparent}
+.status{font-size:11px;color:var(--cyan);letter-spacing:.12em;border:1px solid #3c5484;border-radius:30px;padding:6px 10px;background:#111a36}
+.panel{background:linear-gradient(145deg,rgba(23,29,57,.96),rgba(13,17,37,.97));border:1px solid var(--line);border-radius:19px;padding:17px;margin-bottom:14px;box-shadow:0 12px 35px #0003}
+.hero{position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#6d5ce833;filter:blur(40px);right:-65px;top:-85px;pointer-events:none}
+.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.player{display:flex;gap:14px;align-items:center;margin:10px 0 15px}
+.avatar{width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,#382b72,#153f70);display:grid;place-items:center;font-size:28px;border:1px solid #6876c7}
+h1{font-size:25px;margin:0;letter-spacing:.03em}h2{font-size:16px;margin:0 0 13px}p{color:var(--muted);margin:5px 0}
+.level{font-size:13px;color:#d7caff;margin-top:4px}.level b{color:var(--purple);font-size:19px}
+.bar{height:10px;border-radius:20px;background:#080d20;overflow:hidden;border:1px solid #30385f}.fill{height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#38bdf8);transition:width .3s}
+.barline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:10px 0 6px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:15px}
+.stat{background:#0c1128;border:1px solid #252e55;border-radius:13px;padding:11px}.stat span{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em}.stat b{font-size:21px;color:#e4ddff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quest{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid #252c4d}.quest:last-child{border:0;padding-bottom:0}
+.quest input{appearance:none;width:21px;height:21px;flex:none;border:1px solid #6471a5;border-radius:7px;margin:2px 0 0;background:#0a1025}
+.quest input:checked{background:linear-gradient(135deg,#8b5cf6,#38bdf8);border-color:transparent}
+.quest input:checked:after{content:"✓";display:block;text-align:center;color:white;font-weight:900}
+.qtext{flex:1}.qtext strong{display:block;font-size:14px}.qtext small{color:var(--muted);font-size:12px}
+.xp{color:var(--cyan);font-size:11px;white-space:nowrap;font-weight:700}
+.tag{font-size:10px;color:#d9caff;background:#30265a;border-radius:30px;padding:4px 8px}
+.action{border:1px solid #4b4c91;background:linear-gradient(100deg,#4c328d,#164b79);color:white;border-radius:12px;padding:11px 14px;font-weight:750}
+.action:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#151d3a;border:1px solid #38466f;color:#dce5ff;border-radius:11px;padding:9px 12px}
+input[type=text],select{width:100%;background:#090f24;border:1px solid #34406b;color:white;border-radius:11px;padding:11px;outline:none}
+.formrow{display:flex;gap:8px;margin-top:10px}.formrow input{flex:1;min-width:0}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#090d20ed;backdrop-filter:blur(14px);border-top:1px solid #263056;display:flex;justify-content:center;gap:7px;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{background:transparent;border:0;color:#8994ba;padding:7px 12px;border-radius:10px;font-size:12px}.tabs button.active{background:#27224e;color:#e5dcff}
+.view{display:none}.view.active{display:block}
+.notice{border-left:3px solid var(--gold);padding:9px 12px;background:#2b2417;color:#fce7a5;border-radius:0 10px 10px 0;font-size:12px}
+.muted{font-size:12px;color:var(--muted)}.empty{text-align:center;padding:22px;color:var(--muted)}
+.reward{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #252c4d}.reward:last-child{border:0}
+.toast{position:fixed;left:50%;bottom:85px;transform:translateX(-50%);background:#24204a;border:1px solid #7770c5;padding:11px 16px;border-radius:12px;box-shadow:0 8px 30px #0008;z-index:9;display:none;max-width:90%;text-align:center}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.app{padding-top:25px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">IRIS</div><div class="status">● SYSTEM ONLINE</div></header>
+<main>
+<section id="home" class="view active">
+<div class="panel hero">
+<div class="eyebrow">PLAYER STATUS // REGISTRO ACTIVO</div>
+<div class="player"><div class="avatar">✦</div><div><h1 id="playerName">PLAYER</h1><div class="level">NIVEL <b id="level">1</b> · RANGO <b id="rank">E</b></div></div></div>
+<div class="barline"><span>EXPERIENCIA</span><b id="xpLabel">0 / 100 EXP</b></div><div class="bar"><div id="xpBar" class="fill"></div></div>
+<div class="stats">
+<div class="stat"><span>FUERZA</span><b id="strength">10</b></div>
+<div class="stat"><span>INTELIGENCIA</span><b id="intelligence">10</b></div>
+<div class="stat"><span>DISCIPLINA</span><b id="discipline">10</b></div>
+<div class="stat"><span>CREATIVIDAD</span><b id="creativity">10</b></div>
+</div>
+</div>
+<div class="panel">
+<div class="eyebrow">DAILY QUEST // <span id="today"></span></div>
+<h2 style="margin-top:7px">Misiones del día</h2>
+<p class="muted">Completa objetivos equilibrados. Cada misión solo da EXP una vez al día.</p>
+<div id="dailyList"></div>
+<div class="barline"><span>PROGRESO DIARIO</span><b id="dailyCount">0 / 5</b></div><div class="bar"><div id="dailyBar" class="fill"></div></div>
+</div>
+<div class="panel">
+<div class="eyebrow">SYSTEM ALERT</div><h2 style="margin-top:7px">Desafío semanal</h2>
+<p id="weeklyText">Completa 12 misiones esta semana.</p>
+<div class="barline"><span>AVANCE SEMANAL</span><b id="weeklyCount">0 / 12</b></div><div class="bar"><div id="weeklyBar" class="fill"></div></div>
+</div>
+<div class="notice">El sistema está diseñado para retarte sin poner en riesgo tu salud. Descansar, adaptar una misión o pedir ayuda también cuenta como tomar buenas decisiones.</div>
+</section>
+<section id="missions" class="view">
+<div class="panel"><div class="eyebrow">QUEST BOARD</div><h2 style="margin-top:7px">Tus misiones</h2><p>Agrega objetivos personales y asígnales una categoría.</p>
+<div class="formrow"><input id="newMission" type="text" maxlength="70" placeholder="Ej. Practicar inglés 15 min"><button class="action" id="addMission">Añadir</button></div>
+<div style="margin-top:9px"><select id="missionType"><option value="intelligence">Inteligencia · +20 EXP</option><option value="discipline">Disciplina · +20 EXP</option><option value="strength">Movimiento · +20 EXP</option><option value="creativity">Creatividad · +20 EXP</option></select></div>
+</div>
+<div class="panel"><div class="eyebrow">CUSTOM QUESTS</div><div id="customList"></div></div>
+</section>
+<section id="profile" class="view">
+<div class="panel"><div class="eyebrow">PLAYER RECORD</div><h2 style="margin-top:7px">Perfil del jugador</h2>
+<label class="muted" for="nameInput">Nombre de jugador</label><div class="formrow"><input id="nameInput" type="text" maxlength="24" placeholder="PLAYER"><button id="saveName" class="action">Guardar</button></div>
+<div class="stats" style="margin-top:17px">
+<div class="stat"><span>NIVEL</span><b id="pLevel">1</b></div><div class="stat"><span>EXP TOTAL</span><b id="totalXp">0</b></div><div class="stat"><span>MISIONES</span><b id="completed">0</b></div><div class="stat"><span>RACHA</span><b id="streak">0 días</b></div>
+</div></div>
+<div class="panel"><div class="eyebrow">REWARD SHOP</div><h2 style="margin-top:7px">Recompensas personales</h2><p class="muted">Canjea EXP por pausas agradables o actividades que disfrutes.</p>
+<div class="reward"><div><b>Tiempo para un hobby</b><div class="muted">20 minutos de algo que te guste</div></div><button class="secondary redeem" data-cost="40">40 EXP</button></div>
+<div class="reward"><div><b>Noche de película</b><div class="muted">Una película elegida por ti</div></div><button class="secondary redeem" data-cost="100">100 EXP</button></div>
+<div class="reward"><div><b>Pequeño gusto</b><div class="muted">Una recompensa sencilla y segura</div></div><button class="secondary redeem" data-cost="150">150 EXP</button></div>
+</div>
+<div class="panel"><div class="eyebrow">SYSTEM SETTINGS</div><h2 style="margin-top:7px">Datos y progreso</h2><p class="muted">Tu progreso se guarda en este dispositivo y navegador.</p><button id="exportData" class="secondary">Exportar respaldo</button> <button id="resetData" class="secondary">Reiniciar sistema</button></div>
+</section>
+</main>
+</div>
+<nav class="tabs">
+<button class="active" data-tab="home">⌂ Inicio</button><button data-tab="missions">⚔ Misiones</button><button data-tab="profile">◈ Perfil</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='iris-rpg-v1';
+const defaults=[
+ {id:'read',title:'Leer o estudiar',desc:'Dedica 20 minutos a aprender algo.',xp:20,stat:'intelligence'},
+ {id:'move',title:'Mover el cuerpo',desc:'Actividad agradable y moderada; adapta la intensidad.',xp:20,stat:'strength'},
+ {id:'tidy',title:'Ordenar un espacio',desc:'Organiza tu escritorio, mochila o habitación durante 10 minutos.',xp:15,stat:'discipline'},
+ {id:'create',title:'Practicar una habilidad',desc:'Dibuja, toca música, escribe o crea algo durante 15 minutos.',xp:20,stat:'creativity'},
+ {id:'rest',title:'Cuidar tu energía',desc:'Haz una pausa real y prepara una hora razonable para dormir.',xp:15,stat:'discipline'}
+];
+const todayKey=()=>new Date().toLocaleDateString('en-CA');
+const weekKey=()=>{let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toLocaleDateString('en-CA')};
+let state;
+function fresh(){return {name:'PLAYER',xp:0,totalXp:0,stats:{strength:10,intelligence:10,discipline:10,creativity:10},completed:{},custom:[],weeklyStart:weekKey(),weekCount:0,streak:0,lastCompleteDate:null,spent:0}}
+function load(){try{state=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){state=fresh()}if(!state.stats)state=fresh();if(state.weeklyStart!==weekKey()){state.weeklyStart=weekKey();state.weekCount=0}save()}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function levelInfo(){let level=1,remaining=state.xp,need=100;while(remaining>=need){remaining-=need;level++;need=100+(level-1)*25}return {level,into:remaining,need,rank:level>=30?'S':level>=20?'A':level>=12?'B':level>=7?'C':level>=3?'D':'E'}}
+function toast(msg){let el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display='none',2300)}
+function dateLabel(){return new Intl.DateTimeFormat('es',{weekday:'long',day:'numeric',month:'long'}).format(new Date()).toUpperCase()}
+function render(){
+ const li=levelInfo();document.getElementById('playerName').textContent=state.name||'PLAYER';document.getElementById('level').textContent=li.level;document.getElementById('rank').textContent=li.rank;document.getElementById('xpLabel').textContent=`${li.into} / ${li.need} EXP`;document.getElementById('xpBar').style.width=(li.into/li.need*100)+'%';
+ for(let s in state.stats)document.getElementById(s).textContent=state.stats[s];
+ document.getElementById('today').textContent=dateLabel();
+ let done=0;let html='';
+ defaults.forEach(q=>{let checked=!!(state.completed[todayKey()]||{})[q.id];if(checked)done++;html+=questHTML(q,checked,false)});
+ document.getElementById('dailyList').innerHTML=html;document.getElementById('dailyCount').textContent=`${done} / ${defaults.length}`;document.getElementById('dailyBar').style.width=(done/defaults.length*100)+'%';
+ document.getElementById('weeklyCount').textContent=`${state.weekCount} / 12`;document.getElementById('weeklyBar').style.width=Math.min(100,state.weekCount/12*100)+'%';document.getElementById('weeklyText').textContent=state.weekCount>=12?'¡Desafío semanal completado! Buen trabajo.':'Completa 12 misiones esta semana.';
+ document.getElementById('customList').innerHTML=state.custom.length?state.custom.map(q=>questHTML(q,!!q.done,false,true)).join(''):'<div class="empty">Todavía no tienes misiones personalizadas.</div>';
+ document.getElementById('pLevel').textContent=li.level;document.getElementById('totalXp').textContent=state.totalXp;document.getElementById('completed').textContent=Object.values(state.completed).reduce((a,v)=>a+Object.values(v).filter(Boolean).length,0)+state.custom.filter(q=>q.done).length;document.getElementById('streak').textContent=state.streak+' días';document.getElementById('nameInput').value=state.name;
+}
+function questHTML(q,checked,unused,custom=false){return `<div class="quest"><input type="checkbox" ${checked?'checked':''} ${checked?'disabled':''} data-id="${q.id}" data-custom="${custom}"><div class="qtext"><strong>${esc(q.title)}</strong><small>${esc(q.desc||'Misión personal')}</small></div><span class="xp">+${q.xp} EXP</span></div>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function award(q,isCustom=false){if(isCustom){let item=state.custom.find(x=>x.id===q);if(!item||item.done)return;item.done=true;q=item}else{let d=state.completed[todayKey()]||{};if(d[q.id])return;d[q.id]=true;state.completed[todayKey()]=d}
+ state.xp+=q.xp;state.totalXp+=q.xp;state.weekCount++;state.stats[q.stat]=Math.min(999,state.stats[q.stat]+1);
+ let today=todayKey();if(state.lastCompleteDate!==today){let y=new Date();y.setDate(y.getDate()-1);state.streak=state.lastCompleteDate===y.toLocaleDateString('en-CA')?state.streak+1:1;state.lastCompleteDate=today}
+ save();render();toast(`MISIÓN COMPLETADA · +${q.xp} EXP`)}
+document.addEventListener('change',e=>{if(e.target.matches('.quest input')){let id=e.target.dataset.id;if(e.target.dataset.custom==='true')award(id,true);else{let q=defaults.find(x=>x.id===id);if(q)award(q)}}});
+document.getElementById('addMission').onclick=()=>{let input=document.getElementById('newMission'),title=input.value.trim();if(!title){toast('Escribe el nombre de tu misión.');return}let stat=document.getElementById('missionType').value;state.custom.push({id:'c'+Date.now(),title,desc:'Misión personalizada',xp:20,stat,done:false});input.value='';save();render();toast('Nueva misión añadida.')};
+document.getElementById('saveName').onclick=()=>{let n=document.getElementById('nameInput').value.trim();if(n){state.name=n;save();render();toast('Perfil actualizado.')}};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+document.querySelectorAll('.redeem').forEach(b=>b.onclick=()=>{let cost=+b.dataset.cost;if(state.xp<cost){toast('EXP insuficiente. Sigue avanzando.');return}state.xp-=cost;state.spent+=cost;save();render();toast('Recompensa canjeada. ¡Disfrútala!')});
+document.getElementById('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='iris-respaldo.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('resetData').onclick=()=>{if(confirm('¿Reiniciar todo tu progreso? Esta acción no se puede deshacer.')){state=fresh();save();render();toast('Sistema reiniciado.')}};
+load();render();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
