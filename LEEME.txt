@@ -1,31 +1,30 @@
-IRIS — Sistema RPG (PWA)
+IRIS 2.0 — THE EVOLUTION SYSTEM
 
 CONTENIDO
 - index.html: aplicación completa.
-- manifest.webmanifest: datos para instalarla como app.
-- sw.js: caché offline básica.
-- icon-192.png e icon-512.png: iconos de instalación.
+- manifest.webmanifest: configuración de instalación PWA.
+- sw.js: caché offline.
+- icon-192.png e icon-512.png: iconos.
+
+ACTUALIZACIÓN
+Esta versión intenta conservar nombre y EXP de la versión IRIS original si ambos sistemas se usan en el mismo navegador/dispositivo. Las estadísticas antiguas no se convierten automáticamente porque ahora representan atributos físicos distintos.
+
+PUBLICAR EN GITHUB PAGES
+1. Abre tu repositorio iris-rpg en GitHub.
+2. Entra en el repositorio y elimina o reemplaza los archivos antiguos.
+3. Sube TODOS los archivos de esta carpeta directamente a la raíz del repositorio (no subas la carpeta contenedora).
+4. Confirma los cambios en la rama main.
+5. En Settings > Pages, comprueba que la fuente sea Deploy from a branch, main y /(root).
+6. Espera a que GitHub Pages termine de publicar.
+
+ACTUALIZAR EN ANDROID
+1. Abre tu URL de GitHub Pages en Chrome.
+2. Recarga la página. Si aparece la versión antigua, cierra IRIS y vuelve a abrirla; puede tardar un poco en actualizar la caché.
+3. En Chrome, menú ⋮ > Instalar aplicación o Añadir a pantalla de inicio.
+4. Si ya tenías IRIS instalada, normalmente se actualizará al abrir la web publicada.
 
 IMPORTANTE
-La aplicación guarda el progreso en el almacenamiento local del navegador de ese dispositivo. No borres los datos del sitio sin exportar antes un respaldo. La versión inicial no tiene cuentas ni sincronización entre dispositivos.
-
-PROBAR EN PC
-1. Descomprime el ZIP.
-2. Abre index.html en un navegador para probar las funciones básicas.
-   La instalación PWA y el modo offline requieren HTTPS o localhost.
-
-INSTALAR EN ANDROID
-1. Publica la carpeta en un alojamiento HTTPS estático (por ejemplo, GitHub Pages).
-2. Abre la dirección HTTPS en Chrome en tu Android.
-3. Abre el menú ⋮ y toca "Instalar aplicación" o "Añadir a pantalla de inicio".
-4. Confirma. IRIS aparecerá como icono en tu pantalla de inicio.
-
-PUBLICAR CON GITHUB PAGES (resumen)
-1. Crea una cuenta en GitHub e inicia sesión.
-2. Crea un repositorio nuevo, por ejemplo: iris-rpg.
-3. Sube los tres archivos de esta carpeta a la raíz del repositorio.
-4. En Settings > Pages, elige Deploy from a branch, selecciona main y /(root), y guarda.
-5. Cuando GitHub Pages publique la web, abre la URL que te indique en Chrome Android e instálala.
-
-NOTA
-La PWA no es un APK. Si necesitas un APK instalable directamente, esta versión puede empaquetarse más adelante con herramientas como PWABuilder o Capacitor; eso requiere un paso adicional de compilación y pruebas.
+- El progreso se guarda localmente en ese navegador/dispositivo; no hay cuenta ni sincronización.
+- Exporta un respaldo desde Perfil antes de borrar datos del navegador.
+- Esta es una PWA instalable, no un APK.
+- Las misiones son orientativas. Ajusta el movimiento a tu experiencia, busca supervisión de un adulto/profesional si no sabes cómo realizar un ejercicio y detente ante dolor o malestar.

@@ -1,7 +1,7 @@
 {
-  "name": "IRIS — Player System",
-  "short_name": "IRIS",
-  "description": "Sistema RPG de progreso personal",
+  "name": "IRIS 2.0 — Evolution System",
+  "short_name": "IRIS 2.0",
+  "description": "Sistema RPG de entrenamiento físico progresivo",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
